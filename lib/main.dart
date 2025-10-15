@@ -6,7 +6,6 @@ import 'app/app.locator.dart';
 import 'app/app.router.dart';
 import 'services/notes_service.dart';
 
-// ADD THIS LINE
 late ThemeService _themeService;
 
 Future<void> main() async {
@@ -24,9 +23,6 @@ Future<void> main() async {
     final notesService = locator<NotesService>();
     await notesService.init();
 
-    // CHANGE THIS LINE FROM:
-    // final themeService = locator<ThemeService>();
-    // TO:
     _themeService = locator<ThemeService>();
     await _themeService.init();  
     
@@ -42,9 +38,6 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // CHANGE THIS LINE FROM:
-    // final themeService = locator<ThemeService>();
-    // TO: (just remove this line completely since we use _themeService now)
     
     return ValueListenableBuilder<bool>(
       valueListenable: _themeService.isDarkMode,
